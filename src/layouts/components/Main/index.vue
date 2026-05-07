@@ -39,6 +39,19 @@ provide('refresh', refreshMainPage);
 </template>
 
 <style scoped lang="scss">
+/**
+ * 路由页面容器
+ *   display: flex + flex-direction: column   — 形成 flex 列布局
+ *   min-height: 0                            — 允许子页面正确计算高度
+ *                                             否则子页面的 height:100% 会塌陷
+ */
+.layout-main {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+
+/* 默认聊天页禁用滚动（聊天区域自有滚动逻辑） */
 .layout-main-overfow-hidden {
   overflow: hidden;
 }

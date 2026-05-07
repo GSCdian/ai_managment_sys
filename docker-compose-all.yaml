@@ -101,6 +101,9 @@ services:
       - "26039:6039"
     environment:
       TZ: Asia/Shanghai
+      SERVER_PORT: "6039"
+      # 向量库类型
+      VECTOR_STORE_TYPE: weaviate
       # MySQL 配置
       SPRING_DATASOURCE_DYNAMIC_PRIMARY: master
       SPRING_DATASOURCE_DYNAMIC_DATASOURCE_MASTER_DRIVERCLASSNAME: com.mysql.cj.jdbc.Driver
@@ -111,6 +114,8 @@ services:
       SPRING_DATA_REDIS_HOST: redis
       SPRING_DATA_REDIS_PORT: 6379
       SPRING_DATA_REDIS_DATABASE: 0
+      # 向量库配置
+      VECTOR_STORE_WEAVIATE_HOST: weaviate:8080
       # 日志配置
       LOGGING_LEVEL_ORG_RUOYI: info
       LOGGING_LEVEL_ORG_SPRINGFRAMEWORK: warn

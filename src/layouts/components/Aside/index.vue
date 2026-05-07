@@ -190,6 +190,16 @@ function handleMenuCommand(command: string, item: ConversationItem<ChatSessionVo
         <Collapse class="ml-auto" />
       </div>
 
+      <!--
+        侧边栏布局（flex column）：
+          顶部 Logo
+          ↓
+          搜索框
+          ↓ 分割线
+          对话列表（flex: 1, overflow-y: auto — 可滚动）
+          ↓
+          知识库管理（flex-shrink: 0 — 固定在底部）
+      -->
       <div class="aside-body">
         <!-- 搜索框 -->
         <div class="search-wrapper">
@@ -212,7 +222,7 @@ function handleMenuCommand(command: string, item: ConversationItem<ChatSessionVo
         <div class="divider" />
 
         <div class="aside-content">
-          <div v-if="conversationsList.length > 0" class="conversations-wrap overflow-hidden">
+          <div v-if="conversationsList.length > 0" class="conversations-wrap">
             <Conversations
               v-model:active="active"
               :items="conversationsList"
@@ -246,6 +256,20 @@ function handleMenuCommand(command: string, item: ConversationItem<ChatSessionVo
           </div>
 
           <el-empty v-else class="h-full flex-center" description="暂无对话记录" />
+        </div>
+
+        <!-- 知识库入口 - 固定在底部 -->
+        <div class="nav-section">
+          <router-link
+            to="/knowledge"
+            class="nav-item"
+            :class="{ active: route.path === '/knowledge' }"
+          >
+            <el-icon size="18">
+              <Document />
+            </el-icon>
+            <span>知识库管理</span>
+          </router-link>
         </div>
       </div>
     </div>
@@ -299,8 +323,57 @@ function handleMenuCommand(command: string, item: ConversationItem<ChatSessionVo
       }
     }
 
-    // 侧边栏内容样式
+    /**
+     * 侧边栏主体（flex column）
+     *   flex: 1            — 填满 header 剩余高度
+     *   min-height: 0      — 关键：允许 flex 子项收缩，防止溢出
+     */
     .aside-body {
+      display: flex;
+      flex: 1;
+      flex-direction: column;
+      min-height: 0;
+
+      /**
+       * 知识库入口 — 固定在侧边栏底部
+       *   flex-shrink: 0    — 不参与收缩，始终完整展示
+       *   border-top        — 与对话区域视觉分隔
+       *   选中态：白字蓝底 + 阴影，醒目
+       */
+      .nav-section {
+        flex-shrink: 0;
+        padding: 8px 12px 12px;
+        border-top: 1px solid rgb(0 0 0 / 6%);
+
+        .nav-item {
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          gap: 10px;
+          padding: 12px 16px;
+          cursor: pointer;
+          user-select: none;
+          font-size: 15px;
+          font-weight: 600;
+          color: rgb(0 0 0 / 65%);
+          text-decoration: none;
+          border-radius: 10px;
+          transition: all 0.2s ease;
+
+          &:hover {
+            background-color: rgb(0 0 0 / 5%);
+            color: rgb(0 0 0 / 85%);
+            text-decoration: none;
+          }
+
+          &.active {
+            color: #fff;
+            background-color: var(--el-color-primary, #409eff);
+            box-shadow: 0 2px 8px rgba(64, 158, 255, 0.3);
+          }
+        }
+      }
+
       // 搜索框样式
       .search-wrapper {
         padding: 16px 12px 12px;
@@ -338,16 +411,20 @@ function handleMenuCommand(command: string, item: ConversationItem<ChatSessionVo
         margin: 12px;
         background-color: rgb(0 0 0 / 6%);
       }
+      /**
+       * 对话列表容器
+       *   flex: 1 + overflow-y: auto → 内容超长时在此层滚动
+       */
       .aside-content {
         display: flex;
         flex: 1;
         flex-direction: column;
-        height: 100%;
         min-height: 0;
+        overflow-y: auto;
 
-        // 会话列表高度-基础样式
         .conversations-wrap {
-          height: calc(100vh - 180px);
+          flex: 1;
+          min-height: 0;
           .label {
             display: flex;
             align-items: center;
@@ -409,9 +486,10 @@ function handleMenuCommand(command: string, item: ConversationItem<ChatSessionVo
   transform: translateX(15px);
   transition: opacity 0.3s ease 0s, transform 0.3s ease 0s;
 
-  // 会话列表高度-悬停样式
+  // 会话列表-悬停样式
   .conversations-wrap {
-    height: calc(100vh - 155px) !important;
+    max-height: calc(100vh - 210px);
+    overflow-y: auto;
   }
 }
 

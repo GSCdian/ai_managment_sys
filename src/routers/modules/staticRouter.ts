@@ -31,6 +31,15 @@ export const layoutRouter: RouteRecordRaw[] = [
           isDefaultChat: false,
         },
       },
+      {
+        path: '/knowledge',
+        name: 'knowledge',
+        component: () => import('@/pages/knowledge/index.vue'),
+        meta: {
+          title: '知识库管理',
+          icon: 'Document',
+        },
+      },
     ],
   },
 ];
